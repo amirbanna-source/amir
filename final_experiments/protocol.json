@@ -1,0 +1,10 @@
+{
+  "tensorflow": "2.20.0",
+  "threshold": 0.5,
+  "test_size": 352,
+  "split_fingerprint": "4c99045e3d79110b30123e26eccf05462793cf080ee9090d692a3774fc2d3333",
+  "test_inputs_sha256": "56e0907347ec377b81d4be0c95e5061e1a03830860e544e05895d53493a81b16",
+  "training_validation_inputs_sha256": "16ac912e9965ca7605773ca3768523b6e4f2310083b86646f0c600d910347066",
+  "preprocessing": "RGB decode; bilinear resize 128x128; divide by 255",
+  "no_retraining": true
+}
