@@ -1,5 +1,11 @@
 # Skin lesion classification: benign versus malignant augmentation study
 
+## Latest completed experiments — December 2026
+
+The current matched CNN study and held-out test results are documented in [final_experiments](final_experiments/README.md). Nine trained models were evaluated on the same 352 real test images. The mean test macro F1 scores were 0.5311 (real only), 0.6676 (real + GAN), and 0.5758 (real + GAN + conventional augmentation). These are descriptive findings; statistical and methodological review is pending.
+
+See the [original Kaggle notebooks](final_experiments/notebooks), [test results per seed](final_experiments/test_results_per_seed.csv), [summary statistics](final_experiments/test_summary_mean_sd.csv), [test protocol](final_experiments/protocol.json), [training configurations](final_experiments/configs), and [nine confusion matrices](final_experiments/confusion_matrices). Training scripts and the evaluation script are in the same folder. Original images, model weights, and individual-level predictions remain outside the public repository. Earlier sections below describe historical execution routes and experiments, not the latest completed evaluation.
+
 ## Current execution route — source only
 
 The complete [image-free workflow code](workflows/full_gan/START_HERE.md) is on GitHub. [Download the code-only ZIP](workflows/ISIC_Full_GAN_Workflows_Code_Only.zip).
