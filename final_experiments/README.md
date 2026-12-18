@@ -49,6 +49,22 @@ python final_experiments/review_analysis.py --archive-dir /path/to/private-archi
 
 The script uses Python with NumPy, pandas and Matplotlib. It checks split membership and that the nine checkpoints in the original run archives match the final-test checkpoints. It writes one aggregate JSON file and a learning-curve plot. See the [verified aggregate results](review_aggregate_results.json). The four local inputs are the baseline results, GAN subset results, final-test input and final-test results ZIPs named below. No originals, model checkpoints, private archives, individual predictions or per-image outputs are distributed by this update.
 
+## Historical conventional augmentation series
+
+The conventional-only results below are a separate historical experiment. The pinned executed notebooks and the matched series used the same cohort and split membership (1,056 training, 353 validation, 352 test). The differing split fingerprints reflect line endings in serialization of the ordered image ID, label, group and split columns: CRLF `0339f080771817630bd0420c8dbef55b650000ecb9001718d1ec84e296487af2` (historical), LF `4c99045e3d79110b30123e26eccf05462793cf080ee9090d692a3774fc2d3333` (matched).
+
+The same cohort does **not** make the historical scores a matched arm. The historical CNN used four max-pooling layers and flattening, while the matched CNN used three max-pooling layers and global average pooling. The historical augmented conditions used 66 training steps per epoch and checkpointed using validation data with augmented copies; its real-only baseline used 33 steps. The published historical screening accuracy used the separately evaluated, unaugmented validation images. In the matched CNN study, all conditions used 33 steps per epoch and unaugmented validation. Compare historical scores descriptively only; they do not establish whether conventional augmentation outperformed GAN.
+
+The verified historical real-only and combined-conventional mean held-out balanced accuracies were **0.747684** and **0.762362**. These supersede the corresponding older draft values that did not reconcile with the pinned seed logs. Among the historical single-transform settings selected by mean validation accuracy, rotation had mean held-out balanced accuracy **0.798692**. The aggregate table reports the mean and standard error across the three fixed seeds, not confidence intervals. No 50-epoch rerun was used.
+
+Reproduce the [historical aggregate table](historical_conventional_metrics.csv) using the existing public notebooks pinned to commit `2b53930e7403c5bfcab3abe2db3ab1ccabb92761`. The standard-library script checks notebook SHA-256 digests and parses existing run summaries without executing notebooks or reading images.
+
+```bash
+python final_experiments/historical_conventional_review.py --output /path/to/historical_conventional_metrics.csv
+```
+
+With a local copy of the exact pinned notebooks, pass `--notebook-dir /path/to/notebooks` to skip downloading.
+
 ## Reproduction artifacts
 
 The research team's private archive contains Matched_Baseline_Results.zip, Matched_GAN_Subset_Results.zip, Matched_Final_Test_Results.zip, Matched_Final_Test_Input.zip, Matched_GAN_Subset_Input.zip and the three corresponding Kaggle notebooks. The input archive contains evaluate.py, study_split.py, run_matched_cnn.py, matched_classifier.py, split manifest, validation reference and nine saved models. Attach the private final test input and original nodoubttome/skin-cancer9-classesisic Kaggle dataset; run the final test notebook with GPU and Internet. No model fitting is performed. Earlier repository workflows are retained as historical experiments, not necessarily the exact latest implementation. Raw images, model weights, individual predictions and private archive links are intentionally excluded from this public repository.
