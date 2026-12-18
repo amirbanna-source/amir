@@ -1,6 +1,6 @@
-# Latest matched CNN experiments — 2026-12-01
+# Matched CNN experiments and exploratory thesis review
 
-Completed nine validation-selected CNN runs and held-out evaluation on 352 real images (177 benign, 175 malignant). Conditions: real_only, real_gan, real_gan_conventional; seeds 42, 43, 44. Both GAN conditions used the available 1,031-image synthetic pool (25 planned negative images unavailable). Test threshold 0.5; TensorFlow 2.20.0; RGB bilinear resize 128×128 and divide by 255; no retraining during evaluation.
+Completed nine validation-selected CNN runs and held-out evaluation on 352 real images (177 benign, 175 malignant or premalignant). The positive class includes actinic keratosis. Conditions: real_only, real_gan, real_gan_conventional; seeds 42, 43, 44. Both GAN conditions used the available 1,031-image synthetic pool (25 planned negative images unavailable). Test threshold 0.5; TensorFlow 2.20.0; RGB bilinear resize 128×128 and divide by 255; no retraining during evaluation.
 
 ## Test results (mean across three seeds)
 
@@ -16,7 +16,38 @@ Completed nine validation-selected CNN runs and held-out evaluation on 352 real 
 | Average precision | 0.693651 | 0.700376 | 0.731509 |
 | Log loss | 0.650709 | 0.634968 | 0.646064 |
 
-GAN-only improved mean macro F1 by 0.136554 (13.66 percentage points). These are descriptive results, not evidence of statistical significance or external generalizability. Statistical analysis and methodological review remain pending. Synthetic image quality and near-duplicate checks remain limitations.
+GAN-only improved mean macro F1 by 0.136554 (13.66 percentage points). The primary table is unchanged. The separate historical conventional series used a different baseline and does not provide a matched conventional-only comparator.
+
+## Exploratory thesis review
+
+All nine fits used 1,056 image presentations and 33 optimizer updates per epoch. In the GAN arms, 528 presentations were real and 528 synthetic. The common 25-epoch cap and five-epoch early stopping did not make total updates equal: the runs trained for 13–25 epochs. Both real-only fits that reached 25 epochs selected epoch 25. Seed 44 improved little in all three conditions. The archived training and validation loss curves do not establish convergence. No extended run underlies the reported results.
+
+Using 10,000 paired resamples of the 278 recorded test groups and averaging the three fitted seeds in each resample:
+
+| Contrast | Balanced accuracy difference at 0.50 [95% interval] | ROC-AUC difference [95% interval] |
+|---|---:|---:|
+| GAN minus real-only | +7.13 pp [4.45, 9.80] | +0.033 [0.001, 0.064] |
+| GAN + conventional minus GAN | −5.49 pp [−7.81, −3.25] | +0.008 [−0.011, 0.027] |
+
+For balanced accuracy, the two exploratory Holm-adjusted centered-bootstrap p-values are below 0.001. The ROC-AUC intervals are exploratory and unadjusted. The intervals reflect sampling of the recorded test groups conditional on fixed fitted checkpoints, not uncertainty from retraining, missing patient-level linkage or external performance.
+
+The exploratory operating-point analysis chose the lowest observed validation score cutoff reaching at least 80% validation specificity for each condition and seed. Cutoffs were applied to the held-out scores without adjustment. All nine achieved 80.4% validation specificity. On the held-out set, the mean rates were:
+
+| Condition | Test sensitivity | Test specificity |
+|---|---:|---:|
+| Real only | 45.7% | 80.6% |
+| Real + GAN | 51.0% | 80.2% |
+| Real + GAN + conventional | 57.1% | 76.6% |
+
+Realized test specificity was not matched; the last row cannot establish superior sensitivity at equal test specificity. These are exploratory analyses of previously evaluated data and do not establish a clinical cutoff or external validity. Synthetic image quality and near-duplicate checks remain limitations.
+
+### Reproduce the review locally
+
+```bash
+python final_experiments/review_analysis.py --archive-dir /path/to/private-archives --output-dir /path/to/local-output
+```
+
+The script uses Python with NumPy, pandas and Matplotlib. It checks split membership and that the nine checkpoints in the original run archives match the final-test checkpoints. It writes one aggregate JSON file and a learning-curve plot. See the [verified aggregate results](review_aggregate_results.json). The four local inputs are the baseline results, GAN subset results, final-test input and final-test results ZIPs named below. No originals, model checkpoints, private archives, individual predictions or per-image outputs are distributed by this update.
 
 ## Reproduction artifacts
 

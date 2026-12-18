@@ -1,8 +1,8 @@
-# Skin lesion classification: benign versus malignant augmentation study
+# Skin lesion classification: augmentation for benign versus malignant and premalignant lesions
 
 ## Latest completed experiments — December 2026
 
-The current matched CNN study and held-out test results are documented in [final_experiments](final_experiments/README.md). Nine trained models were evaluated on the same 352 real test images. The mean test macro F1 scores were 0.5311 (real only), 0.6676 (real + GAN), and 0.5758 (real + GAN + conventional augmentation). These are descriptive findings; statistical and methodological review is pending.
+The current matched CNN study and held-out test results are documented in [final_experiments](final_experiments/README.md). Nine trained models were evaluated on the same 352 real test images. The mean test macro F1 scores were 0.5311 (real only), 0.6676 (real + GAN), and 0.5758 (real + GAN + conventional augmentation). A [secondary exploratory review](final_experiments/README.md#exploratory-thesis-review) adds grouped bootstrap comparisons, the archived learning curves, and thresholds selected on validation scores. The findings are conditional on the fitted checkpoints and do not establish clinical readiness.
 
 See the [original Kaggle notebooks](final_experiments/notebooks), [test results per seed](final_experiments/test_results_per_seed.csv), [summary statistics](final_experiments/test_summary_mean_sd.csv), [test protocol](final_experiments/protocol.json), [training configurations](final_experiments/configs), and [nine confusion matrices](final_experiments/confusion_matrices). Training scripts and the evaluation script are in the same folder. Original images, model weights, and individual-level predictions remain outside the public repository. Earlier sections below describe historical execution routes and experiments, not the latest completed evaluation.
 
@@ -10,7 +10,7 @@ See the [original Kaggle notebooks](final_experiments/notebooks), [test results 
 
 The complete [image-free workflow code](workflows/full_gan/START_HERE.md) is on GitHub. [Download the code-only ZIP](workflows/ISIC_Full_GAN_Workflows_Code_Only.zip).
 
-Use [14 — GAN](notebooks/14_isic2019_real_plus_gan_local.ipynb) and [15 — GAN + conventional](notebooks/15_isic2019_real_plus_gan_conventional_local.ipynb), or the corresponding shell launchers. Both use the [verified binary manifest](artifacts/isic2019_binary_split.csv) with **1,056 training / 353 validation / 352 test images** and AK grouped under malignant. Supply the originals locally and run input preflight before allocating a GPU.
+Use [14 — GAN](notebooks/14_isic2019_real_plus_gan_local.ipynb) and [15 — GAN + conventional](notebooks/15_isic2019_real_plus_gan_conventional_local.ipynb), or the corresponding shell launchers. Both use the [verified binary manifest](artifacts/isic2019_binary_split.csv) with **1,056 training / 353 validation / 352 test images** and actinic keratosis included in the malignant/premalignant positive class. Supply the originals locally and run input preflight before allocating a GPU.
 
 The two workflows share the full 2,000-kimg GAN and fixed class-matched pool. For a controlled comparison against the Adam 0.0001 GAN classifiers, use the matched real-only workflow described in the [setup guide](workflows/full_gan/START_HERE.md). Sandra's saved predictions match this validation split, and her archived configuration records Adam 0.001.
 

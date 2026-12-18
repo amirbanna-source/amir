@@ -1,0 +1,144 @@
+{
+  "test_image_count": 352,
+  "recorded_test_group_count": 278,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261216,
+  "validation_specificity_target": 0.8,
+  "validation_selected_rates_means": {
+    "real_only": {
+      "validation_sensitivity": 0.3486590038314176,
+      "validation_specificity": 0.8044692737430168,
+      "test_sensitivity": 0.45714285714285713,
+      "test_specificity": 0.8060263653483992
+    },
+    "real_gan": {
+      "validation_sensitivity": 0.39655172413793105,
+      "validation_specificity": 0.8044692737430168,
+      "test_sensitivity": 0.5104761904761904,
+      "test_specificity": 0.8022598870056497
+    },
+    "real_gan_conventional": {
+      "validation_sensitivity": 0.4348659003831417,
+      "validation_specificity": 0.8044692737430168,
+      "test_sensitivity": 0.5714285714285715,
+      "test_specificity": 0.7664783427495291
+    }
+  },
+  "balanced_accuracy_at_0_50": {
+    "gan_vs_real_only": {
+      "difference": 0.07132095776163583,
+      "percentile_95_interval": [
+        0.04445134033026509,
+        0.09799864680302349
+      ],
+      "centered_bootstrap_p_holm": 0.00019998000199980003
+    },
+    "combined_vs_gan": {
+      "difference": -0.05493139628732857,
+      "percentile_95_interval": [
+        -0.07813246443119326,
+        -0.03248369960218952
+      ],
+      "centered_bootstrap_p_holm": 0.00019998000199980003
+    }
+  },
+  "roc_auc": {
+    "gan_vs_real_only": {
+      "difference": 0.03274683884853369,
+      "percentile_95_interval": [
+        0.0013794678819279997,
+        0.06394023310208555
+      ]
+    },
+    "combined_vs_gan": {
+      "difference": 0.008200161420500285,
+      "percentile_95_interval": [
+        -0.01070985542905365,
+        0.026732211546717566
+      ]
+    }
+  },
+  "training_history_summary": [
+    {
+      "condition": "real_only",
+      "seed": 42,
+      "epochs_trained": 25,
+      "selected_epoch": 25,
+      "first_validation_loss": 0.6934816837310791,
+      "best_validation_loss": 0.6102660894393921,
+      "last_validation_loss": 0.6102660894393921
+    },
+    {
+      "condition": "real_only",
+      "seed": 43,
+      "epochs_trained": 25,
+      "selected_epoch": 25,
+      "first_validation_loss": 0.6939520239830017,
+      "best_validation_loss": 0.6528601050376892,
+      "last_validation_loss": 0.6528601050376892
+    },
+    {
+      "condition": "real_only",
+      "seed": 44,
+      "epochs_trained": 13,
+      "selected_epoch": 8,
+      "first_validation_loss": 0.6930385828018188,
+      "best_validation_loss": 0.6898090243339539,
+      "last_validation_loss": 0.6924312114715576
+    },
+    {
+      "condition": "real_gan",
+      "seed": 42,
+      "epochs_trained": 25,
+      "selected_epoch": 24,
+      "first_validation_loss": 0.6931384205818176,
+      "best_validation_loss": 0.6041614413261414,
+      "last_validation_loss": 0.6215283870697021
+    },
+    {
+      "condition": "real_gan",
+      "seed": 43,
+      "epochs_trained": 25,
+      "selected_epoch": 23,
+      "first_validation_loss": 0.6928682327270508,
+      "best_validation_loss": 0.6282157301902771,
+      "last_validation_loss": 0.6311843991279602
+    },
+    {
+      "condition": "real_gan",
+      "seed": 44,
+      "epochs_trained": 15,
+      "selected_epoch": 10,
+      "first_validation_loss": 0.6928919553756714,
+      "best_validation_loss": 0.6892826557159424,
+      "last_validation_loss": 0.6910264492034912
+    },
+    {
+      "condition": "real_gan_conventional",
+      "seed": 42,
+      "epochs_trained": 25,
+      "selected_epoch": 24,
+      "first_validation_loss": 0.6930504441261292,
+      "best_validation_loss": 0.6253526210784912,
+      "last_validation_loss": 0.6495131254196167
+    },
+    {
+      "condition": "real_gan_conventional",
+      "seed": 43,
+      "epochs_trained": 22,
+      "selected_epoch": 17,
+      "first_validation_loss": 0.6928420662879944,
+      "best_validation_loss": 0.6410427093505859,
+      "last_validation_loss": 0.6440455913543701
+    },
+    {
+      "condition": "real_gan_conventional",
+      "seed": 44,
+      "epochs_trained": 15,
+      "selected_epoch": 10,
+      "first_validation_loss": 0.6929268836975098,
+      "best_validation_loss": 0.6876407265663147,
+      "last_validation_loss": 0.6912076473236084
+    }
+  ]
+}
