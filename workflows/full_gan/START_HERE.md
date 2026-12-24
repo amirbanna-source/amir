@@ -1,6 +1,8 @@
 # Full GAN workflows on the AK-inclusive split
 
-Both workflows use the verified [GitHub manifest](../../artifacts/isic2019_binary_split.csv). AK maps to malignant (target 1) for this study.
+This route expects a complete pool of 1,056 generated images. For the reported 1,031-image subset, use the [matched experiment guide](../../final_experiments/README.md).
+
+Both workflows use the verified [split restoration guide](../../artifacts/README.md). AK maps to malignant (target 1) for this study.
 
 | Split | Benign | Malignant | Total | AK |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,7 +22,7 @@ ISIC_IMAGE_DIR=/absolute/path/to/original-images bash RUN_WORKFLOW.sh preflight
 
 The first command uses host Python with pandas to verify the manifest and initialization files. The second prepares the software environments and runs the full input preflight without allocating a GPU. It checks split membership and group isolation, resolves originals by ISIC ID, rejects conflicting copies, decodes all 1,409 train/validation images, reloads all three CNN initializations, and builds and verifies the 1,056-image RGB128 GAN ZIP locally. It records the successful check in `results/ak_inclusive/input_preflight.json`. Test-image contents are never opened.
 
-A repository checkout reads the manifest and initializations directly from `artifacts/`. The standalone ZIP downloads those four files from a pinned GitHub commit and verifies their hashes. Supply originals separately via `ISIC_IMAGE_DIR` or `data/real/`. Split and label assignments come from the manifest. Its source paths and the folder names of the supplied images are ignored.
+The checkout uses a complete local reference set when available. If a reference is missing, the launcher uses its cache and downloads missing reference files from a pinned commit, checking their hashes. Supply originals separately via `ISIC_IMAGE_DIR` or `data/real/`. Split and label assignments come from the manifest. Its source paths and the folder names of the supplied images are ignored.
 
 Setup selects Apptainer/Singularity, then Docker, then host Python interpreters. On clusters with offline compute nodes, run preflight on a network-connected node with access to the originals. GPU training uses pinned PyTorch 2.11.0/CUDA 13 and TensorFlow 2.20.0 environments. Native mode requires frameworks to be installed in the interpreters selected by `GAN_PYTHON` and `CNN_PYTHON`.
 

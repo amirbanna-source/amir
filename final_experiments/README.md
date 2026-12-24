@@ -18,9 +18,29 @@ Completed nine validation-selected CNN runs and held-out evaluation on 352 real 
 
 GAN-only improved mean macro F1 by 0.136554 (13.66 percentage points). The primary table is unchanged. The separate historical conventional series used a different baseline and does not provide a matched conventional-only comparator.
 
+## Reproduce the nine fits
+
+The three [Kaggle notebooks](notebooks) document the sequence. Start with the [local split restoration guide](../artifacts/README.md). The first grouped folds use five outer folds and four inner folds with shuffle and seed 42, stratified by original diagnosis. Do not confuse this split seed with CNN training seeds 42–44 and generator seed 142.
+
+1. For the real-only baseline, the archived baseline notebook prepares the project and calls the parent directory's `run_matched_cnn.py --baseline-only` with the image and output paths.
+2. For the two GAN arms, use the [subset scripts](subset_1031) as a set. They match the three scripts in the private GAN subset input byte for byte. The subset notebook uses the private pack's existing real-only results, paired initial weights, manifest, and synthetic pool. The generic parent scripts expect the complete 1,056-file pool when invoked with a pool. They are unsuitable for reproducing the subset training.
+3. For inference only, the final-test notebook uses the original dataset and private final-test input. It applies the nine validation-selected checkpoints at 0.50. It does not fit models.
+4. For an independent check without a GPU, run the following commands at the repository root with the five ZIPs listed below. Use an empty output directory. The split check was tested with scikit-learn 1.8.0. Other dependencies are Python 3.11+, NumPy, pandas, Pillow and Matplotlib.
+
+```bash
+python final_experiments/restore_split.py
+python final_experiments/audit_archives.py /path/to/private-archives /path/to/new-audit
+```
+
+[Held-out ROC](figures/test_roc.png) · [Validation ROC](figures/val_roc.png) · [Test confusion matrices](figures/test_confusion_matrices.png) · [Per-fit scores](verified_metrics.csv) · [Mean, SD and SE](test_statistics.csv)
+
+The original [summary](test_summary_mean_sd.csv) has two header rows. Read it with `pd.read_csv(path, header=[0,1], index_col=0)`. The flat table includes sample standard deviations and standard errors. At seed 44 the real-only fit detected 4 of 175 positives. The combined fit misclassified 160 of 177 negatives. All fits contribute to the reported means.
+
+The [generator record](generator_record.json) links the completed 2,000-kimg run to the synthetic pool through recorded checksums. The available backup at 680 kimg has a different checksum. The final generator weights were unavailable for independent byte verification. The archived synthetic subset is sufficient for the CNN training step. Recreating the synthetic images from the generator requires the matching final checkpoint.
+
 ## Exploratory thesis review
 
-All nine fits used 1,056 image presentations and 33 optimizer updates per epoch. In the GAN arms, 528 presentations were real and 528 synthetic. The common 25-epoch cap and five-epoch early stopping did not make total updates equal: the runs trained for 13–25 epochs. Both real-only fits that reached 25 epochs selected epoch 25. Seed 44 improved little in all three conditions. The archived training and validation loss curves do not establish convergence. No extended run underlies the reported results.
+All nine fits used 1,056 image presentations and 33 optimizer updates per epoch. In the GAN arms, 528 presentations were real and 528 synthetic. The common 25-epoch cap and five-epoch early stopping did not make total updates equal: the runs trained for 13–25 epochs. Both real-only fits that reached 25 epochs selected epoch 25. Seed 44 improved little in all three conditions. The archived training and validation loss curves do not establish convergence. A separate historical 50-epoch diagnostic did not change the reported matched test scores.
 
 Using 10,000 paired resamples of the 278 recorded test groups and averaging the three fitted seeds in each resample:
 
@@ -55,7 +75,7 @@ The conventional-only results below are a separate historical experiment. The pi
 
 The same cohort does **not** make the historical scores a matched arm. The historical CNN used four max-pooling layers and flattening, while the matched CNN used three max-pooling layers and global average pooling. The historical augmented conditions used 66 training steps per epoch and checkpointed using validation data with augmented copies; its real-only baseline used 33 steps. The published historical screening accuracy used the separately evaluated, unaugmented validation images. In the matched CNN study, all conditions used 33 steps per epoch and unaugmented validation. Compare historical scores descriptively only; they do not establish whether conventional augmentation outperformed GAN.
 
-The verified historical real-only and combined-conventional mean held-out balanced accuracies were **0.747684** and **0.762362**. These supersede the corresponding older draft values that did not reconcile with the pinned seed logs. Among the historical single-transform settings selected by mean validation accuracy, rotation had mean held-out balanced accuracy **0.798692**. The aggregate table reports the mean and standard error across the three fixed seeds, not confidence intervals. No 50-epoch rerun was used.
+The verified historical real-only and combined-conventional mean held-out balanced accuracies were **0.747684** and **0.762362**. These supersede the corresponding older draft values that did not reconcile with the pinned seed logs. Among the historical single-transform settings selected by mean validation accuracy, rotation had mean held-out balanced accuracy **0.798692**. The aggregate table reports the mean and standard error across the three fixed seeds, not confidence intervals. The separate 50-epoch diagnostic did not contribute to any of these test metrics.
 
 Reproduce the [historical aggregate table](historical_conventional_metrics.csv) using the existing public notebooks pinned to commit `2b53930e7403c5bfcab3abe2db3ab1ccabb92761`. The standard-library script checks notebook SHA-256 digests and parses existing run summaries without executing notebooks or reading images.
 

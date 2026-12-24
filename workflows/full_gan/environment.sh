@@ -19,7 +19,10 @@ SOURCE_IMAGES="${ISIC_IMAGE_DIR:-$STUDY_ROOT/data/real}"
 [[ -d "$SOURCE_IMAGES" ]] || { echo "Image directory does not exist: $SOURCE_IMAGES" >&2; exit 2; }
 SOURCE_IMAGES="$(cd -- "$SOURCE_IMAGES" && pwd)"
 REFERENCE_DIR="$(cd -- "$STUDY_ROOT/../.." && pwd)/artifacts"
-if [[ ! -f "$REFERENCE_DIR/isic2019_binary_split.csv" ]]; then
+if [[ ! -f "$REFERENCE_DIR/isic2019_binary_split.csv" ||
+      ! -f "$REFERENCE_DIR/initial_weights_seed42.npz" ||
+      ! -f "$REFERENCE_DIR/initial_weights_seed43.npz" ||
+      ! -f "$REFERENCE_DIR/initial_weights_seed44.npz" ]]; then
     REFERENCE_DIR="$STUDY_ROOT/.cache/reference"
 fi
 if [[ "$BACKEND" == native ]]; then

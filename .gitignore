@@ -37,3 +37,16 @@ ISIC_Full_GAN_Workflows.zip
 /workflows/full_gan/.cache/
 /workflows/full_gan/.setup.lock
 /workflows/full_gan/.workflow.lock
+
+# Local reconstructions, archived inputs and private predictions
+/artifacts/isic2019_binary_split.csv
+/artifacts/isic2019_verified_split.csv
+/artifacts/dataset_fingerprint.json
+/artifacts/initial_weights_seed*.npz
+/final_experiments/**/isic2019_binary_split.csv
+/final_experiments/**/matched_results/
+/final_experiments/**/synthetic_pool/
+*_predictions.csv
+validation_predictions_seed*.csv
+*.pkl
+!final_experiments/figures/*.png
